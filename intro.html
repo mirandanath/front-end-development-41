@@ -46,5 +46,126 @@
       <li>Crystal Palace</li>
       <li>Norwich City</li>
     </ul>
+
+    <!-- Table -->
+    <style>
+      table,
+      tr,
+      td {
+        border: 1 px solid gray;
+      }
+    </style>
+    <table>
+      <thead>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Alamat</th>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Defryan</td>
+          <td>Bogor</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Immanuel</td>
+          <td>Bintaro</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Aboy</td>
+          <td>BSD</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td colspan="2">Bagus</td>
+          <!-- Bagus akan memakan 2 kolom -->
+        </tr>
+        <tr>
+          <td rowspan="2">5</td>
+          <!-- Nomor 5 akan memakan 2 baris -->
+          <td rowspan="2">Rohit</td>
+          <td>Jakarta Selatan</td>
+        </tr>
+        <tr>
+          <td>Jawa Timur</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Anchor Tags -->
+    <!-- Absolute links (ke external link) -->
+    <a href="https://www.google.com">Google</a>
+    <!-- Relative links (ke internal link) -->
+    <a href="./other.html" target="_blank">Go to Other page</a>
+    <!-- Target="_blank" berfungsi untuk membuka link di tab baru -->
+
+    <!-- Menyisipkan gambar -->
+    <!-- Gambar dari internet -->
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgI3fF6_ebdidZr1lnTEvKusZLVuw2ZKsrhm_Xtxn6ZdQlOo9PBRq1v2VW&s=10"
+      width="150px"
+      height="100px"
+      alt="Ini gambar kupu-kupu"
+    />
+    <!-- Alt text berfungsi untuk memunculkan text apabila gambar tidak ter-load -->
+
+    <img
+      src="./air_baloon.jpeg"
+      width="150px"
+      height="100px"
+      alt="Ini gambar balon udara"
+    />
+    <!-- Menambahkan caption pada gambar -->
+    <figure>
+      <img
+        src="./air_baloon.jpeg"
+        width="600px"
+        height="400px"
+        alt="Ini gambar balon udara"
+      />
+      <figcaption>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae, eos.
+        Debitis odit iusto ducimus voluptate suscipit provident, iure aut
+        expedita, porro, nulla est? Iure quidem deserunt molestiae, corrupti
+        totam rem!
+      </figcaption>
+    </figure>
+    <!-- Membuat form -->
+    <form method="post">
+      <input type="text" placeholder="Type your username" />
+      <input type="password" placeholder="Type your password" />
+      <input type="email" placeholder="Type your email" />
+      <input type="date" placeholder="Type your birthdate" />
+      <input type="file" placeholder="Upload your image" />
+      <input type="checkbox" />Male <input type="checkbox" />Female
+      <input type="radio" />Graduate <input type="radio" />Not Graduate
+      <select>
+        <option>Province</option>
+        <option>Jawa Timur</option>
+        <option>Jawa Tengah</option>
+        <option>Jawa Barat</option>
+      </select>
+      <fieldset>
+        <legend>Preferences</legend>
+        <label>City</label>
+        <select>
+          <option>Bogor</option>
+          <option>Tangsel</option>
+        </select>
+      </fieldset>
+      <button>Submit</button>
+    </form>
+
+    <!-- Membuat div (pembatas antar object) -->
+    <div>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus quo
+        nisi, nulla tempore alias maiores reprehenderit tempora nemo veniam
+        corporis totam ea, nesciunt, minima cupiditate consectetur nobis animi
+        rerum unde.
+      </p>
+    </div>
   </body>
 </html>
