@@ -1,0 +1,34 @@
+body {
+  background-color: white;
+  padding: 100px;
+}
+
+#container01 > div {
+  background-color: white;
+  border: 1px solid;
+}
+
+/* Mobile: 0px-480px */
+#container01 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+}
+
+/* Tablet: 481px-769px */
+@media screen and (min-width: 481px) {
+  #container01 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Small/Laptop: 769px-1024px */
+@media screen and (min-width: 769px) {
+  #container01 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
