@@ -1,7 +1,17 @@
 import { Link } from "react-router";
-import { PiMoonFill } from "react-icons/pi";
+import { PiMoonFill, PiXLight } from "react-icons/pi";
+import { useRef, useState } from "react";
 
-function ToDoList() {
+export default function TodosPage() {
+  const inputTodo = useRef<HTMLInputElement>(null);
+  const [todos, setTodos] = useState<string[]>([]);
+
+  const handleAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const todo = inputTodo?.current?.value ?? "";
+    setTodos((prev) => [...prev, todo]);
+  };
+
   return (
     <>
       {/* Header */}
@@ -15,94 +25,35 @@ function ToDoList() {
           <PiMoonFill className="text-4xl" />
         </div>
         {/* To-do-list Input */}
-        <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px] mb-[16px] ">
-          <input
-            type="checkbox"
-            defaultChecked
-            className="checkbox rounded-full"
-          />
-          <input
-            type="text"
-            className="text-[12px] w-[227px]"
-            placeholder="Create a new todo…"
-          />
-        </fieldset>
+        <form onSubmit={handleAddTodo}>
+          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px] mb-[16px] ">
+            <input type="checkbox" className="checkbox rounded-full" />
+            <input
+              ref={inputTodo}
+              type="text"
+              className="text-[12px] w-[227px]"
+              placeholder="Create a new todo…"
+            />
+          </fieldset>
+        </form>
         {/* To-do-list */}
         <div className="shadow-xl  w-[327px] mb-[16px]">
-          {/* To-do-list 1*/}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"Complete online JavaScript course"}
-            </span>
-            <button className="btn bg-white border-none">X</button>
-          </fieldset>
-          {/* To-do-list 2*/}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"Jog around the park 3x"}
-            </span>
-            <button className="btn bg-white border-none">X</button>
-          </fieldset>
-          {/* To-do-list 3 */}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"10 minutes meditation"}
-            </span>
-            <button className="btn bg-white border-none">X</button>
-          </fieldset>
-          {/* To-do-list 4 */}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"Read for 1 hour"}
-            </span>
-            <button className="btn bg-white border-none">X</button>
-          </fieldset>
-          {/* To-do-list 5 */}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"Pick up groceries"}
-            </span>
-            <button className="btn bg-white border-none ">X</button>
-          </fieldset>
-          {/* To-do-list 6 */}
-          <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
-            <input
-              type="checkbox"
-              defaultChecked
-              className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
-            />
-            <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
-              {"Complete Todo App on Frontend Mentor"}
-            </span>
-            <button className="btn bg-white border-none text-[#494C6B]">
-              X
-            </button>
-          </fieldset>
+          {todos?.map((todo, index) => {
+            return (
+              <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px]">
+                <input
+                  type="checkbox"
+                  className="peer checkbox rounded-full border-[#E3E4F1] bg-white checked:bg-linear-to-r from-[#5596FF] to-[#AC2DEB] checked:text-white "
+                />
+                <span className="peer-checked:line-through peer-checked:text-[#D1D2DA]">
+                  {todo}
+                </span>
+                <button className="btn text-[#D8D8D8] bg-white border-none ml-auto">
+                  <PiXLight className="text-lg" />
+                </button>
+              </fieldset>
+            );
+          })}
         </div>
         {/* Status */}
         <div className="flex items-center justify-around w-[327px] h-[48px] text-[14px] bg-white shadow-xl">
@@ -114,5 +65,3 @@ function ToDoList() {
     </>
   );
 }
-
-export default ToDoList;
