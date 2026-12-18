@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { PiMoonFill } from "react-icons/pi";
 
 function ToDoList() {
   return (
@@ -9,8 +10,9 @@ function ToDoList() {
       {/* Card */}
       <div className="font-sans relative px-[24px] ">
         {/* Title */}
-        <div className="text-[20px] font-bold tracking-[5px] text-white mt-[48px] mb-[40px]">
+        <div className="text-[20px] font-bold tracking-[5px] text-white mt-[48px] mb-[40px] flex items-center justify-between w-[325px]">
           <span>TODO</span>
+          <PiMoonFill className="text-4xl" />
         </div>
         {/* To-do-list Input */}
         <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-[327px] h-[48px] flex items-center px-[20px] mb-[16px] ">
