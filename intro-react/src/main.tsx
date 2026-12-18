@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import RegisterPage from "./pages/register/index.tsx";
-import ProfilePage from "./pages/profile/index.tsx";
+import StatePage from "./pages/state/index.tsx";
+import RefPage from "./pages/ref/index.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router";
 
 let router = createBrowserRouter([
@@ -11,12 +11,12 @@ let router = createBrowserRouter([
     element: <App />,
   },
   {
-    path: "/register",
-    element: <RegisterPage />,
+    path: "/state",
+    element: <StatePage />,
   },
   {
-    path: "/profile",
-    element: <ProfilePage />,
+    path: "/ref",
+    element: <RefPage />,
   },
 ]);
 
